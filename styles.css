@@ -1,7 +1,7 @@
 /* Extra-zoomed login + dashboard styles */
 
 :root{
-  font-size: 28px;
+  font-size: 16px;
   --bg: #f5f8ff;
   --card: #ffffff;
   --accent: #2756f1;
@@ -103,4 +103,5 @@ textarea{min-height:140px}
   border: 1px solid #e8eefc;
   border-radius: 8px;
 }
+
 #ad-comment { min-height: 80px; }
