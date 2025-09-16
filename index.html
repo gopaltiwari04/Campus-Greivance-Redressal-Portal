@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus Grievance Redressal Portal — Login / Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN (visible until login) -->
+  <div class="login-screen" id="login-screen" role="dialog" aria-modal="true">
+    <div class="login-card card">
+      <h3>Sign in to Campus Grievance Portal</h3>
+      <p class="small">Choose role and enter your ID and password (prototype).</p>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <label style="display:flex;align-items:center;gap:8px"><input type="radio" name="role" value="student" checked /> Student</label>
+        <label style="display:flex;align-items:center;gap:8px"><input type="radio" name="role" value="admin" /> Admin</label>
+      </div>
+
+      <label class="block" style="margin-top:12px">ID<input id="login-email" placeholder="your-id@example.edu" /></label>
+      <label class="block">Password<input id="login-pass" type="password" placeholder="password" /></label>
+
+      <div class="form-actions" style="margin-top:14px">
+        <button class="btn btn-primary" id="login-btn">Login</button>
+      </div>
+
+      <p class="small tip" style="margin-top:12px">Welcome to IIIT-Delhi Campus Grievance Portal</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (hidden until student login) -->
+  <div id="dashboard" class="panel hidden" aria-hidden="true">
+    <header class="dash-header card">
+      <div>
+        <div class="dash-title">Campus Grievance Redressal Portal</div>
+        <div class="dash-sub">Student Dashboard</div>
+      </div>
+      <div class="dash-actions">
+        <div id="dash-user" class="dash-user">You</div>
+        <button id="logout-btn" class="btn btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="dash-left card">
+        <button id="new-grievance-btn" class="btn btn-primary big">Submit New Grievance</button>
+
+        <h4 style="margin-top:18px">Your previous grievances</h4>
+        <div id="list-empty" class="muted" style="margin-top:8px">No grievances yet — submit one above.</div>
+        <ul id="grievance-list" class="list" style="margin-top:10px"></ul>
+      </section>
+
+      <aside class="dash-right card" id="detail-panel">
+        <h4>Grievance details</h4>
+        <div id="detail-empty" class="muted">Select a grievance to view details.</div>
+        <div id="detail-content" style="display:none">
+          <div class="detail-row"><strong>ID:</strong> <span id="d-id"></span></div>
+          <div class="detail-row"><strong>Category:</strong> <span id="d-category"></span></div>
+          <div class="detail-row"><strong>Status:</strong> <span id="d-status"></span></div>
+          <div class="detail-row"><strong>Issue:</strong><div id="d-issue" class="d-issue"></div></div>
+          <div class="detail-row"><strong>Admin comment:</strong><div id="d-admin" class="d-admin muted"></div></div>
+          <div class="detail-row"><strong>Submitted:</strong> <span id="d-date"></span></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="new-panel" class="panel card hidden" aria-hidden="true" style="max-width:920px;margin:18px auto">
+    <h4>Submit new grievance</h4>
+    <div class="grid-2" style="margin-top:12px">
+      <label>Category
+        <select id="g-category">
+          <option value="">-- Choose --</option>
+          <option>Academic</option>
+          <option>Infrastructure</option>
+          <option>Hostel</option>
+          <option>Faculty</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Short title / subject
+        <input id="g-subject" placeholder="Short summary (e.g., Broken AC in LHC 101)" />
+      </label>
+    </div>
+
+    <label style="display:block;margin-top:12px">Details
+      <textarea id="g-issue" placeholder="Describe the issue in detail"></textarea>
+    </label>
+
+    <!-- ✅ New file upload -->
+    <label style="display:block;margin-top:12px">Attachment (optional)
+      <input id="g-file" type="file" accept="image/*,video/*" />
+    </label>
+    <div id="file-info" class="muted"></div>
+
+    <div style="display:flex;gap:12px;margin-top:12px">
+      <button type="button" id="submit-grievance" class="btn btn-primary">Submit</button>
+      <button type="button" id="cancel-grievance" class="btn btn-ghost">Cancel</button>
+    </div>
+    <div id="submit-msg" class="muted" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ✅ ADMIN DASHBOARD -->
+<div id="admin-dashboard" class="panel hidden" aria-hidden="true">
+  <header class="dash-header card">
+    <div>
+      <div class="dash-title">Campus Grievance Redressal Portal</div>
+      <div class="dash-sub">Admin Dashboard</div>
+    </div>
+    <div class="dash-actions">
+      <div id="admin-user" class="dash-user">Admin</div>
+      <button id="admin-logout-btn" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="dash-left card" style="flex:1">
+      <h4>All grievances</h4>
+      <ul id="admin-grievance-list" class="list" style="margin-top:10px"></ul>
+    </section>
+    <aside class="dash-right card" id="admin-detail-panel">
+      <h4>Grievance details</h4>
+      <div id="admin-detail-empty" class="muted">Select a grievance to manage.</div>
+      <div id="admin-detail-content" style="display:none">
+        <div><strong>ID:</strong> <span id="ad-id"></span></div>
+        <div><strong>Student:</strong> <span id="ad-owner"></span></div>
+        <div><strong>Category:</strong> <span id="ad-category"></span></div>
+        <div><strong>Issue:</strong><div id="ad-issue" class="d-issue"></div></div>
+        <div><strong>Attachment:</strong><div id="ad-attach" class="muted"></div></div>
+        <div><strong>Status:</strong>
+          <select id="ad-status">
+            <option value="received">Received</option>
+            <option value="reviewing">In Progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div><strong>Admin comment:</strong><textarea id="ad-comment"></textarea></div>
+        <div style="margin-top:10px">
+          <button id="save-admin" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
